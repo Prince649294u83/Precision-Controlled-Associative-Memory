@@ -36,6 +36,28 @@ cleanly separated by cosine:
 That lets the agent improve geometry without disturbing the retrieval logic
 that already beats the `Pi = I` baseline by a large margin.
 
+## Quickstart & Reproducibility
+
+This repository contains a Dockerfile for exact reproducibility across machines, fulfilling the reproducibility requirement.
+
+To run the quickstart on a clean machine using Docker (takes < 5 minutes):
+
+```bash
+# Build the reproducible Docker image
+docker build -t team-cobra-pcam .
+
+# Run the Quickstart evaluation
+docker run --rm team-cobra-pcam
+```
+
+Or natively using Python:
+
+```bash
+cd bench-p04-pcam
+pip install -r requirements.txt
+python self_check.py --adapter adapters.Team_Cobra:Engine --quick
+```
+
 ## Measured Results
 
 Quick mode:
